@@ -1,0 +1,24 @@
+# 1. Créer le réseau
+docker network create internal-net
+
+# 2. Lancer deux conteneurs sur ce réseau
+docker run -d --name web-server --network internal-net nginx
+docker run -it --name tool-box --network internal-net alpine sh
+
+# 3. (À l'intérieur du conteneur tool-box)
+# ping web-server
+# wget -qO- web-server  (équivalent curl sur alpine)
+
+#output
+docker run -it --name tool-box --network internal-net alpine sh
+/ # ping web-server
+PING web-server (172.23.0.2): 56 data bytes
+64 bytes from 172.23.0.2: seq=0 ttl=64 time=1.115 ms
+64 bytes from 172.23.0.2: seq=1 ttl=64 time=0.410 ms
+64 bytes from 172.23.0.2: seq=2 ttl=64 time=0.211 ms
+64 bytes from 172.23.0.2: seq=3 ttl=64 time=0.209 ms
+^C
+--- web-server ping statistics ---
+4 packets transmitted, 4 packets received, 0% packet loss
+round-trip min/avg/max = 0.209/0.486/1.115 ms
+

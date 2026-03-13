@@ -1,0 +1,20 @@
+# 1. Lancer MySQL avec un volume nommé 'db_data'
+docker run -d \
+  --name mysql-db \
+  -e MYSQL_ROOT_PASSWORD=rootpass \
+  -e MYSQL_DATABASE=testdb \
+  -v db_data:/var/lib/mysql \
+  mysql:8.0
+
+# 2. Se connecter et insérer des données
+docker exec -it mysql-db mysql -uroot -prootpass -e "USE testdb; CREATE TABLE users (id INT, name VARCHAR(20)); INSERT INTO users VALUES (1, 'Gemini');"
+
+# 3. Supprimer le conteneur
+docker stop mysql-db
+docker rm mysql-db
+
+# 4. Relancer un nouveau conteneur avec le MÊME volume
+docker run -d --name mysql-db-new -e MYSQL_ROOT_PASSWORD=rootpass -v db_data:/var/lib/mysql mysql:8.0
+
+# 5. Vérifier la persistance
+docker exec -it mysql-db-new mysql -uroot -prootpass -e "USE testdb; SELECT * FROM users;"

@@ -1,0 +1,11 @@
+# Lancer en arrière-plan
+docker-compose up -d
+
+# Vérifier le statut
+docker-compose ps
+
+# Voir les logs en temps réel
+docker-compose logs -f
+
+# Test via navigateur ou curl
+curl localhost:80

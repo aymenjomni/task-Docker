@@ -1,0 +1,22 @@
+version: '3.8'
+
+services:
+  backend:
+    build: ./app
+    networks:
+      - app-network
+
+  nginx-proxy:
+    image: nginx:alpine
+    ports:
+      - "80:80"
+    volumes:
+      - ./nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      - backend
+    networks:
+      - app-network
+
+networks:
+  app-network:
+    driver: bridge

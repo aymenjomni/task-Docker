@@ -1,0 +1,59 @@
+# Build avec le tag v1
+docker build -t my-python-app:v1 .
+
+# Run le conteneur
+docker run --name test-python my-python-app:v1
+
+# Inspecter les layers
+docker history my-python-app:v1
+
+
+
+#output
+aymen@aymen:~/devops-gc/tasks/task-Docker/python-app$ docker build -t my-python-app:v1 .
+[+] Building 39.2s (10/10) FINISHED                                                                                                                                                          docker:default
+ => [internal] load build definition from Dockerfile                                                                                                                                                   0.0s
+ => => transferring dockerfile: 305B                                                                                                                                                                   0.0s
+ => [internal] load metadata for docker.io/library/python:3.12-slim                                                                                                                                    6.7s
+ => [internal] load .dockerignore                                                                                                                                                                      0.0s
+ => => transferring context: 2B                                                                                                                                                                        0.0s
+ => [1/5] FROM docker.io/library/python:3.12-slim@sha256:ccc7089399c8bb65dd1fb3ed6d55efa538a3f5e7fca3f5988ac3b5b87e593bf0                                                                             24.8s
+ => => resolve docker.io/library/python:3.12-slim@sha256:ccc7089399c8bb65dd1fb3ed6d55efa538a3f5e7fca3f5988ac3b5b87e593bf0                                                                              0.1s
+ => => sha256:ccc7089399c8bb65dd1fb3ed6d55efa538a3f5e7fca3f5988ac3b5b87e593bf0 10.37kB / 10.37kB                                                                                                       0.0s
+ => => sha256:d6b046b27fe57002af7655dd6aa4ce3bc8a42a4621d7a5b4056a417e0d9952f5 1.75kB / 1.75kB                                                                                                         0.0s
+ => => sha256:6f90d4a79e7a9816a38a528898c3f9a730dbc01dcbd8999497210bf98951e353 5.66kB / 5.66kB                                                                                                         0.0s
+ => => sha256:30dad65d3b2447a6e75deb634f85b4ca34d5f9a6e920f9f9c0bb916abafd965a 1.29MB / 1.29MB                                                                                                         5.7s
+ => => sha256:5d7ccc6599a695634322e0346af751966d90030beb8b260c5af2b16dcc03d52e 12.11MB / 12.11MB                                                                                                      21.1s
+ => => sha256:b9aab63c297c3a972f524d3f3c0c233d0f94720171fbe3b87e4adcb62acd8a9c 251B / 251B                                                                                                             1.7s
+ => => extracting sha256:30dad65d3b2447a6e75deb634f85b4ca34d5f9a6e920f9f9c0bb916abafd965a                                                                                                              0.4s
+ => => extracting sha256:5d7ccc6599a695634322e0346af751966d90030beb8b260c5af2b16dcc03d52e                                                                                                              3.0s
+ => => extracting sha256:b9aab63c297c3a972f524d3f3c0c233d0f94720171fbe3b87e4adcb62acd8a9c                                                                                                              0.0s
+ => [internal] load build context                                                                                                                                                                      0.1s
+ => => transferring context: 64B                                                                                                                                                                       0.0s
+ => [2/5] WORKDIR /app                                                                                                                                                                                 0.7s
+ => [3/5] COPY requirements.txt .                                                                                                                                                                      0.2s
+ => [4/5] COPY app.py .                                                                                                                                                                                0.2s
+ => [5/5] RUN pip install --no-cache-dir -r requirements.txt                                                                                                                                           5.6s
+ => exporting to image                                                                                                                                                                                 0.5s 
+ => => exporting layers                                                                                                                                                                                0.4s 
+ => => writing image sha256:e95bf5ab572edf536724fa2561d74132f570934fdd8028727df9e50a0bca1821                                                                                                           0.0s 
+ => => naming to docker.io/library/my-python-app:v1                                                                                                                                                    0.0s 
+jenkins@jenkins:~/devops-gc/tasks/task-Docker/python-app$ docker run --name test-python my-python-app:v1
+Hello from Dockerized Python!
+jenkins@jenkins:~/devops-gc/tasks/task-Docker/python-app$ docker history my-python-app:v1
+IMAGE          CREATED          CREATED BY                                      SIZE      COMMENT
+e95bf5ab572e   38 seconds ago   CMD ["python" "app.py"]                         0B        buildkit.dockerfile.v0
+<missing>      38 seconds ago   RUN /bin/sh -c pip install --no-cache-dir -r…   8.05MB    buildkit.dockerfile.v0
+<missing>      44 seconds ago   COPY app.py . # buildkit                        39B       buildkit.dockerfile.v0
+<missing>      44 seconds ago   COPY requirements.txt . # buildkit              0B        buildkit.dockerfile.v0
+<missing>      45 seconds ago   WORKDIR /app                                    0B        buildkit.dockerfile.v0
+<missing>      9 days ago       CMD ["python3"]                                 0B        buildkit.dockerfile.v0
+<missing>      9 days ago       RUN /bin/sh -c set -eux;  for src in idle3 p…   36B       buildkit.dockerfile.v0
+<missing>      9 days ago       RUN /bin/sh -c set -eux;   savedAptMark="$(a…   36.8MB    buildkit.dockerfile.v0
+<missing>      9 days ago       ENV PYTHON_SHA256=c08bc65a81971c1dd578318282…   0B        buildkit.dockerfile.v0
+<missing>      9 days ago       ENV PYTHON_VERSION=3.12.13                      0B        buildkit.dockerfile.v0
+<missing>      9 days ago       ENV GPG_KEY=7169605F62C751356D054A26A821E680…   0B        buildkit.dockerfile.v0
+<missing>      9 days ago       RUN /bin/sh -c set -eux;  apt-get update;  a…   3.81MB    buildkit.dockerfile.v0
+<missing>      9 days ago       ENV LANG=C.UTF-8                                0B        buildkit.dockerfile.v0
+<missing>      9 days ago       ENV PATH=/usr/local/bin:/usr/local/sbin:/usr…   0B        buildkit.dockerfile.v0
+<missing>      2 weeks ago      # debian.sh --arch 'amd64' out/ 'trixie' '@1…   78.6MB    debuerreotype 0.17

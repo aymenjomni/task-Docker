@@ -1,0 +1,17 @@
+# 1. Pull l'image
+docker pull nginx
+
+# 2. Lancer en détaché avec mappage de port (Host 8080 -> Container 80)
+docker run -d --name my-nginx -p 8080:80 nginx
+
+# 3. Entrer dans le conteneur et lister le contenu HTML
+docker exec -it my-nginx ls /usr/share/nginx/html
+
+# 4. Redémarrer et vérifier le statut
+docker restart my-nginx
+docker ps # Confirme que le conteneur tourne toujours sur le port 8080
+
+# 5. Nettoyage (Stop, Remove container, Remove image)
+docker stop my-nginx
+docker rm my-nginx
+docker rmi nginx
